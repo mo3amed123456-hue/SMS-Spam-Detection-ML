@@ -1,0 +1,27 @@
+{
+  "raw_rows": 5572,
+  "raw_columns": [
+    "v1",
+    "v2",
+    "Unnamed: 2",
+    "Unnamed: 3",
+    "Unnamed: 4"
+  ],
+  "rows_after_valid_columns": 5180,
+  "rows_before_cleaning": 5572,
+  "rows_after_cleaning": 5169,
+  "duplicates_removed": 403,
+  "class_counts": {
+    "ham": 4516,
+    "spam": 653
+  },
+  "train_size": 4135,
+  "test_size": 1034,
+  "best_model": "Linear SVM",
+  "sample_message": "Congratulations! You have won a free prize. Call now.",
+  "sample_prediction": "spam",
+  "python": "3.13.5",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.8.0"
+}

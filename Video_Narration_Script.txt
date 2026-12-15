@@ -1,0 +1,19 @@
+FINAL VIDEO NARRATION — 5 MINUTES
+
+1. SMS SPAM DETECTION
+Hello. This presentation explains our SMS Spam Detection research paper. The goal is to classify short text messages into two categories: ham, which means legitimate messages, and spam, which means unwanted or potentially deceptive messages. Our research question is simple: when three classical machine-learning models use the same text representation and evaluation procedure, which one gives the best balance between correctly identifying spam and avoiding false alarms? We compare Multinomial Naive Bayes, Logistic Regression, and Linear Support Vector Machine.
+
+2. DATASET AND PREPARATION
+We used the supplied SMS Spam Collection file. The original CSV contains five columns, but only two are needed: the label and the message text. We kept those columns, standardized the labels, removed duplicate records, and removed empty messages. The cleaned dataset contains 5,169 messages: 4,516 ham and 653 spam. The classes are imbalanced because legitimate messages are much more common. We therefore used a stratified 80/20 split, keeping the class proportions similar in training and testing.
+
+3. METHOD
+Machine-learning classifiers need numerical input, so we use TF-IDF to convert each message into a vector of term weights. The vectorizer is placed inside a Scikit-learn Pipeline. This is important because the vocabulary is learned only from the training portion of each fold, preventing information leakage. We evaluate each model with stratified five-fold cross-validation on the training set. We compare accuracy, spam precision, spam recall, and spam F1. The best model is selected using the mean spam F1 from cross-validation only. The held-out test set is not used for model selection.
+
+4. CROSS-VALIDATION RESULTS
+The cross-validation results show that Linear SVM achieved the highest mean spam F1, at 0.9203, with a standard deviation of 0.0192. Naive Bayes achieved a mean spam F1 of 0.8157. Logistic Regression achieved 0.7690. The standard deviation describes how much the score varied across the five folds. Based on this training-only comparison, Linear SVM was selected. This selection happened before using the held-out test results.
+
+5. HELD-OUT TEST RESULTS
+On the independent test set, Linear SVM achieved accuracy of 0.9816, spam precision of 0.9912, spam recall of 0.8626, and spam F1 of 0.9224. Its confusion matrix shows that 902 legitimate messages were correctly identified, and one legitimate message was incorrectly flagged as spam. Of the 131 actual spam messages, 113 were detected and 18 were missed. This is why we report precision and recall, not accuracy alone.
+
+6. CONTRIBUTION AND LIMITATIONS
+Our scientific contribution is methodological rather than algorithmic. We do not claim to invent a new classifier. Instead, we provide a fair comparison using the same dataset split and TF-IDF representation, training-only cross-validation, class-specific metrics, a separate test set, and error analysis. There are limitations. The SMS collection is an older English-language dataset, so these scores do not guarantee performance on current campaigns, other languages, or messages modified to evade detection. Future work should test newer datasets, multilingual messages, character n-grams, contextual language models, and robustness under changing spam patterns. Thank you.

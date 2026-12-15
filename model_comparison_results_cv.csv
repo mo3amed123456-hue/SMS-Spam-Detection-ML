@@ -1,0 +1,4 @@
+Model,Accuracy (mean ± SD),Spam Precision (mean ± SD),Spam Recall (mean ± SD),Spam F1 (mean ± SD)
+Linear SVM,0.9809 ± 0.0046,0.9724 ± 0.0176,0.8736 ± 0.0240,0.9203 ± 0.0192
+Multinomial Naive Bayes,0.9608 ± 0.0054,1.0000 ± 0.0000,0.6898 ± 0.0419,0.8157 ± 0.0290
+Logistic Regression,0.9524 ± 0.0083,0.9822 ± 0.0110,0.6343 ± 0.0648,0.7690 ± 0.0469
